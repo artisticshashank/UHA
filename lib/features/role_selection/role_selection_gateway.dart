@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../core/utils/responsive.dart';
+import '../../widgets/responsive_layout.dart';
 
 class RoleSelectionGatewayScreen extends StatelessWidget {
   const RoleSelectionGatewayScreen({super.key});
@@ -42,10 +44,26 @@ class RoleSelectionGatewayScreen extends StatelessWidget {
             ),
 
             SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24.0,
-                  vertical: 16.0,
+              child: ResponsiveCenter(
+                maxWidth: Responsive.valueWhen(
+                  context: context,
+                  mobile: double.infinity,
+                  tablet: 700,
+                  desktop: 900,
+                ),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Responsive.valueWhen(
+                    context: context,
+                    mobile: 24.0,
+                    tablet: 40.0,
+                    desktop: 48.0,
+                  ),
+                  vertical: Responsive.valueWhen(
+                    context: context,
+                    mobile: 16.0,
+                    tablet: 24.0,
+                    desktop: 32.0,
+                  ),
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -54,8 +72,18 @@ class RoleSelectionGatewayScreen extends StatelessWidget {
                     Column(
                       children: [
                         Container(
-                          width: 80,
-                          height: 80,
+                          width: Responsive.valueWhen(
+                            context: context,
+                            mobile: 80.0,
+                            tablet: 96.0,
+                            desktop: 100.0,
+                          ),
+                          height: Responsive.valueWhen(
+                            context: context,
+                            mobile: 80.0,
+                            tablet: 96.0,
+                            desktop: 100.0,
+                          ),
                           decoration: BoxDecoration(
                             color: isDark
                                 ? AppColors.surfaceDark
@@ -87,7 +115,12 @@ class RoleSelectionGatewayScreen extends StatelessWidget {
                                   ? Colors.white
                                   : AppColors.neutral900,
                               fontWeight: FontWeight.bold,
-                              fontSize: 28,
+                              fontSize: Responsive.valueWhen(
+                                context: context,
+                                mobile: 28.0,
+                                tablet: 36.0,
+                                desktop: 40.0,
+                              ),
                             ),
                             children: const [
                               TextSpan(text: 'Welcome to '),
@@ -112,16 +145,36 @@ class RoleSelectionGatewayScreen extends StatelessWidget {
                       ],
                     ),
 
-                    const SizedBox(height: 48),
+                    const SizedBox(height: 80),
 
                     // Grid
                     Expanded(
                       child: GridView.count(
                         shrinkWrap: true,
-                        crossAxisCount: 2,
-                        mainAxisSpacing: 16,
-                        crossAxisSpacing: 16,
-                        childAspectRatio: 0.85,
+                        crossAxisCount: Responsive.valueWhen(
+                          context: context,
+                          mobile: 2,
+                          tablet: 2,
+                          desktop: 4,
+                        ),
+                        mainAxisSpacing: Responsive.valueWhen(
+                          context: context,
+                          mobile: 16.0,
+                          tablet: 20.0,
+                          desktop: 24.0,
+                        ),
+                        crossAxisSpacing: Responsive.valueWhen(
+                          context: context,
+                          mobile: 16.0,
+                          tablet: 20.0,
+                          desktop: 24.0,
+                        ),
+                        childAspectRatio: Responsive.valueWhen(
+                          context: context,
+                          mobile: 0.75,
+                          tablet: 0.80,
+                          desktop: 0.85,
+                        ),
                         children: [
                           _buildGridCard(
                             context,
@@ -262,36 +315,36 @@ class RoleSelectionGatewayScreen extends StatelessWidget {
                     ),
                   ],
           ),
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                width: 56,
-                height: 56,
-                margin: const EdgeInsets.only(bottom: 16),
+                width: 72,
+                height: 72,
+                margin: const EdgeInsets.only(bottom: 20),
                 decoration: BoxDecoration(
                   color: AppColors.primary.withOpacity(isDark ? 0.1 : 0.05),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, color: AppColors.primary, size: 28),
+                child: Icon(icon, color: AppColors.primary, size: 36),
               ),
               Text(
                 title,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.headlineMedium.copyWith(
-                  fontSize: 16,
+                  fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: isDark ? Colors.white : AppColors.neutral900,
                 ),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 6),
               Text(
                 subtitle,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.bodySmall.copyWith(
                   color: isDark ? AppColors.neutral400 : AppColors.neutral500,
-                  fontSize: 12,
+                  fontSize: 13,
                 ),
               ),
             ],

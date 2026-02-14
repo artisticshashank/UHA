@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../core/utils/responsive.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -105,6 +106,12 @@ class _SplashScreenState extends State<SplashScreen>
             child: AnimatedBuilder(
               animation: _floatAnimation,
               builder: (context, child) {
+                final logoSize = Responsive.valueWhen(
+                  context: context,
+                  mobile: 128.0,
+                  tablet: 160.0,
+                  desktop: 180.0,
+                );
                 return Transform.translate(
                   offset: Offset(0, _floatAnimation.value),
                   child: Column(
@@ -112,8 +119,8 @@ class _SplashScreenState extends State<SplashScreen>
                     children: [
                       // Logo Construction
                       SizedBox(
-                        width: 128,
-                        height: 128,
+                        width: logoSize,
+                        height: logoSize,
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
@@ -216,11 +223,23 @@ class _SplashScreenState extends State<SplashScreen>
                           ],
                         ),
                       ),
-                      const SizedBox(height: 24),
+                      SizedBox(
+                        height: Responsive.valueWhen(
+                          context: context,
+                          mobile: 24.0,
+                          tablet: 32.0,
+                          desktop: 40.0,
+                        ),
+                      ),
                       Text(
                         'UHA',
                         style: AppTextStyles.displayLarge.copyWith(
-                          fontSize: 40,
+                          fontSize: Responsive.valueWhen(
+                            context: context,
+                            mobile: 40.0,
+                            tablet: 52.0,
+                            desktop: 60.0,
+                          ),
                           fontWeight: FontWeight.bold,
                           color: isDark ? Colors.white : AppColors.neutral900,
                           letterSpacing: -1,
@@ -230,6 +249,12 @@ class _SplashScreenState extends State<SplashScreen>
                       Text(
                         'UNIVERSAL HEALTH APP',
                         style: AppTextStyles.labelLarge.copyWith(
+                          fontSize: Responsive.valueWhen(
+                            context: context,
+                            mobile: 11.0,
+                            tablet: 13.0,
+                            desktop: 14.0,
+                          ),
                           color: AppColors.primary,
                           letterSpacing: 2,
                           fontWeight: FontWeight.bold,

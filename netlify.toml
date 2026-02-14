@@ -1,0 +1,12 @@
+# Netlify configuration for Flutter Web App
+[build]
+  publish = "build/web"
+  command = "flutter build web --release"
+
+[build.environment]
+  FLUTTER_VERSION = "3.10.3"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
