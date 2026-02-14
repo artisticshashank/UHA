@@ -54,7 +54,7 @@ class VerificationStatusScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Thank you for registering with UHA. Your profile is currently under review by our administration team. We will notify you once your account is satisfied.',
+                'Thank you for registering with UHA. Your profile is currently under review by our administration team. We will notify you once your account is verified.',
                 textAlign: TextAlign.center,
                 style: AppTextStyles.bodyMedium.copyWith(
                   color: isDark ? AppColors.neutral400 : AppColors.neutral500,

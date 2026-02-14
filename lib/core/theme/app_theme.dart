@@ -17,7 +17,6 @@ class AppTheme {
         onPrimary: Colors.white,
         onSecondary: Colors.white,
         onSurface: AppColors.neutral900,
-        onBackground: AppColors.neutral900,
       ),
       scaffoldBackgroundColor: AppColors.backgroundLight,
       textTheme: GoogleFonts.poppinsTextTheme().apply(
@@ -86,7 +85,6 @@ class AppTheme {
         onPrimary: Colors.white,
         onSecondary: Colors.white,
         onSurface: AppColors.neutral50,
-        onBackground: AppColors.neutral50,
       ),
       scaffoldBackgroundColor: AppColors.backgroundDark,
       textTheme: GoogleFonts.poppinsTextTheme(ThemeData.dark().textTheme).apply(

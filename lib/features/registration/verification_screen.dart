@@ -342,7 +342,11 @@ class VerificationScreen extends StatelessWidget {
                     text: 'Next Step',
                     icon: Icons.arrow_forward_rounded,
                     onPressed: () {
-                      // Navigation
+                      Navigator.pushNamedAndRemoveUntil(
+                        context,
+                        '/registration/verification_pending',
+                        (route) => false,
+                      );
                     },
                   ),
                   const SizedBox(height: 12),
